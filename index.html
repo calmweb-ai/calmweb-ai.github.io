@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CalmWeb AI: noise-canceling headphones for the web</title>
+<meta name="description" content="A free Chrome extension that clears away pop-ups and ads, then makes pages easier to read. Made for students with ADHD, autism or dyslexia.">
+<meta property="og:title" content="CalmWeb AI">
+<meta property="og:description" content="A free Chrome extension that clears away pop-ups and ads, then makes pages easier to read. Made for students with ADHD, autism or dyslexia.">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:'Lexend';font-weight:500;font-display:swap;src:url(lexend-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Lexend';font-weight:700;font-display:swap;src:url(lexend-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Lexend';font-weight:800;font-display:swap;src:url(lexend-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:400;font-display:swap;src:url(atkinson-hyperlegible-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Atkinson Hyperlegible';font-weight:700;font-display:swap;src:url(atkinson-hyperlegible-latin-700-normal.woff2) format('woff2')}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fbf6ea}
+a{color:#17664a}a:hover{color:#0f3d33}
+@keyframes jitter{0%,100%{transform:scaleY(1)}35%{transform:scaleY(.55)}70%{transform:scaleY(.85)}}
+@keyframes shake{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+@keyframes rise{from{transform:translateY(22px)}to{transform:none}}
+@keyframes flow{0%{left:0;opacity:0}10%,90%{opacity:1}100%{left:100%;opacity:0}}
+.btn{transition:transform .15s ease}.btn:hover{transform:translateY(-2px)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ff7a2f;outline-offset:3px}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}details[open] .chev{transform:rotate(45deg)}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) 320px;min-height:520px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.tools,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.demo{grid-template-columns:minmax(0,1fr);min-height:900px}.navlinks{display:none!important}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="padding:40px;font:18px system-ui">CalmWeb AI is a free Chrome extension that hides pop-ups and ads and makes pages easier to read. <a href="https://github.com/javalkarsreecharan-lgtm/calmweb-ai/raw/main/download/CalmWeb_AI_v3.4.2.zip">Download CalmWeb</a></p></noscript>
+<template id="page">
+<div id="top" style="font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; color: #10241d; background: #fbf6ea; font-size: 17px; line-height: 1.6; overflow-x: hidden">
+
+<section style="background: linear-gradient(#0f3d33 0, #0f3d33 calc(100% - 300px), #fbf6ea calc(100% - 300px)); color: #eef7f1; padding: 0 max(5vw, 16px)">
+  <nav aria-label="Main" style="max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0">
+    <a href="#top" style="display: flex; align-items: center; gap: 10px; color: #eef7f1; text-decoration: none; font: 700 21px Lexend, sans-serif; white-space: nowrap">
+      <span style="width: 38px; height: 38px; border-radius: 12px; background: #7ad6a3; display: grid; place-items: center">
+        <svg aria-hidden="true" viewBox="0 0 24 24" style="width: 23px; height: 23px; fill: none; stroke: #0f3d33; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><path d="M4 20c0-9 6-15 16-16 0 10-6 16-16 16z"></path><path d="M4 20l9-9"></path></svg>
+      </span>
+      CalmWeb AI
+    </a>
+    <div class="navlinks" style="display: flex; gap: 28px">
+      <a href="#try" style="color: #d5ecdf; text-decoration: none">Try it</a>
+      <a href="#ai" style="color: #d5ecdf; text-decoration: none">The AI</a>
+      <a href="#install" style="color: #d5ecdf; text-decoration: none">Install</a>
+      <a href="#faq" style="color: #d5ecdf; text-decoration: none">Questions</a>
+    </div>
+    <a class="btn" href="#install" style="background: #7ad6a3; color: #0f3d33; padding: 11px 22px; border-radius: 999px; text-decoration: none; font-weight: 700; white-space: nowrap">Get CalmWeb</a>
+  </nav>
+
+  <div style="max-width: 1240px; margin: 0 auto; padding: clamp(24px, 4vw, 52px) 0 0; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 56px">
+    <h1 style="flex: 1 1 560px; margin: 0; font: 800 clamp(38px, 6vw, 78px)/1.02 Lexend, sans-serif; letter-spacing: -0.03em; text-wrap: balance">Noise-canceling headphones for the web</h1>
+    <p style="flex: 1 1 300px; max-width: 460px; margin: 0; font-size: 19px; color: #d5ecdf">A free Chrome extension for students with ADHD, autism, dyslexia, or anyone who finds the web too loud. It clears away pop-ups and ads, then makes the page easier to read.</p>
+  </div>
+
+  <div style="max-width: 1240px; margin: 28px auto 0; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px">
+    <button onClick="{{toggle}}" aria-pressed="{{calmText}}" style="flex: none; display: flex; align-items: center; gap: 16px; background: #eef7f1; border: 0; color: #0f3d33; border-radius: 999px; padding: 9px 26px 9px 10px; cursor: pointer; font: 700 19px Lexend, sans-serif; min-height: 62px">
+      <span aria-hidden="true" style="width: 82px; height: 44px; border-radius: 999px; position: relative; transition: background .4s; background: {{trackColor}}">
+        <span style="position: absolute; top: 5px; left: 5px; width: 34px; height: 34px; border-radius: 50%; background: #fff; transition: transform .4s cubic-bezier(.5,1.5,.4,1); transform: {{knob}}"></span>
+      </span>
+      <span style="min-width: 158px; text-align: left">{{toggleLabel}}</span>
+    </button>
+    <div aria-hidden="true" style="flex: 1 1 300px; height: 132px; display: flex; align-items: center; gap: clamp(1px, .35vw, 5px)">
+      <sc-for list="{{bars}}" as="b" hint-placeholder-count="64">
+        <span style="{{b.style}}"></span>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="max-width: 1240px; margin: 24px auto 0; border-radius: 20px; overflow: hidden; background: #fff; color: #1d2520; box-shadow: 0 30px 70px -28px rgba(8,38,31,.65); animation: rise .8s ease both">
+    <div style="display: flex; align-items: center; gap: 14px; padding: 12px 18px; background: #e4ebe6">
+      <span aria-hidden="true" style="display: flex; gap: 7px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #ff6159"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #ffbd2e"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #28c941"></span></span>
+      <span style="flex: 1; background: #fff; border-radius: 9px; padding: 6px 14px; font-size: 14px; color: #46564e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">biology-hub.example/photosynthesis</span>
+      <span style="font: 700 14px Lexend, sans-serif; color: #0f3d33; white-space: nowrap">{{blockedLabel}}</span>
+    </div>
+    <div class="demo" style="position: relative; overflow: hidden; transition: background .6s; background: {{pageBg}}">
+      <article style="padding: clamp(24px, 3.4vw, 48px); transition: font-size .5s ease; font-family: {{articleFont}}; font-size: {{articleSize}}; line-height: {{articleLH}}">
+        <h2 style="margin: 0 0 14px; font: 700 clamp(25px, 2.6vw, 34px)/1.15 Lexend, sans-serif">How plants make food</h2>
+        <p style="margin: 0 0 1em">Plants capture energy from sunlight using chlorophyll, the green pigment inside their chloroplasts. They take in carbon dioxide through tiny pores in their leaves and draw water up through their roots.</p>
+        <p style="margin: 0 0 1em">With that energy, the plant turns carbon dioxide and water into glucose, a sugar it uses to grow. Oxygen is released along the way.</p>
+        <p style="margin: 0">Photosynthesis happens in two stages: the light-dependent reactions, then the Calvin cycle, where carbon is fixed into sugar.</p>
+      </article>
+      <div style="position: relative; padding: 24px">
+        <div aria-hidden="{{calmText}}" style="display: flex; flex-direction: column; gap: 16px; transition: opacity .5s ease, transform .5s ease; opacity: {{noiseOp}}; transform: {{sideOut}}">
+          <div style="background: #ff3d7f; color: #2b0011; padding: 30px 16px; border-radius: 8px; text-align: center; font: 800 28px/1.15 Lexend, sans-serif">SALE<br>70% OFF<br><span style="font-size: 15px; font-weight: 500">Sponsored</span></div>
+          <div style="background: #14181b; color: #fff; border-radius: 8px; height: 150px; display: grid; place-items: center; align-content: center; font-size: 14px">
+            <svg aria-hidden="true" viewBox="0 0 24 24" style="width: 46px; height: 46px; fill: #fff"><path d="M8 5l11 7-11 7z"></path></svg>
+            <span>Video ad playing</span>
+          </div>
+        </div>
+        <div aria-hidden="{{noisyText}}" style="position: absolute; left: 24px; right: 24px; top: 24px; background: #0f3d33; color: #eef7f1; border-radius: 16px; padding: 22px; transition: opacity .6s .3s ease, transform .6s .3s ease; opacity: {{calmOp}}; transform: {{summaryIn}}">
+          <h3 style="margin: 0; font: 700 18px Lexend, sans-serif; color: #7ad6a3">Summary</h3>
+          <ul style="margin: 12px 0 0; padding-left: 18px; font-size: 16px; line-height: 1.5; display: grid; gap: 8px">
+            <li>Plants capture energy from sunlight using chlorophyll.</li>
+            <li>The plant turns carbon dioxide and water into glucose.</li>
+            <li>It happens in two stages.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div aria-hidden="{{calmText}}" style="position: absolute; inset: 0; pointer-events: none">
+        <div style="position: absolute; left: 6%; bottom: 96px; width: min(390px, 80%); transition: opacity .45s ease, transform .5s ease; opacity: {{noiseOp}}; transform: {{popOut1}}">
+          <div style="background: #fff; color: #2b0011; border: 4px solid #ff3d7f; border-radius: 16px; padding: 20px 22px; box-shadow: 0 24px 50px -10px rgba(0,0,0,.45); animation: shake 1.6s ease-in-out infinite">
+            <div style="font: 800 27px/1.1 Lexend, sans-serif; color: #c4004b">WAIT! Don't go!</div>
+            <p style="margin: 8px 0 14px; font-size: 16px">Join our newsletter for 50% off a premium study pack.</p>
+            <div style="background: #c4004b; color: #fff; border-radius: 9px; padding: 11px; text-align: center; font-weight: 700">YES, SIGN ME UP</div>
+          </div>
+        </div>
+        <div style="position: absolute; right: 27%; top: 26px; transition: opacity .45s .08s ease, transform .5s .08s ease; opacity: {{noiseOp}}; transform: {{popOut2}}">
+          <div style="background: #ffd23f; color: #2a1e00; border-radius: 12px; padding: 14px 18px; font: 800 18px/1.25 Lexend, sans-serif; max-width: 210px; animation: shake 1.1s ease-in-out infinite">You WON a free tablet! Claim in 0:59</div>
+        </div>
+        <div style="position: absolute; left: 0; right: 0; bottom: 0; background: #20262b; color: #eef1f2; padding: 15px 22px; display: flex; gap: 12px; align-items: center; justify-content: space-between; font-size: 15px; transition: opacity .45s .16s ease, transform .5s .16s ease; opacity: {{noiseOp}}; transform: {{popOut3}}">
+          <span>We and our 842 partners use cookies.</span>
+          <span style="background: #2f62d9; color: #fff; border-radius: 7px; padding: 8px 16px; font-weight: 700; white-space: nowrap">Accept all</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p style="max-width: 1240px; margin: 14px auto 0; font-size: 15px; color: #46564e">A made-up page that shows what CalmWeb does. Press the switch to go back and forth.</p>
+</section>
+
+<section class="two" style="margin-top: clamp(48px, 6vw, 84px)">
+  <div style="background: #ff7a2f; color: #2a0f00; padding: clamp(44px, 6vw, 84px) max(5vw, 16px)">
+    <h2 style="margin: 0; font: 800 clamp(34px, 4.4vw, 56px)/1.04 Lexend, sans-serif; letter-spacing: -0.02em">What goes</h2>
+    <div style="margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; font: 700 clamp(17px, 1.6vw, 21px) Lexend, sans-serif">
+      <span style="background: #ffd23f; padding: 12px 18px; border-radius: 10px; transform: rotate(-3deg)">Pop-ups</span>
+      <span style="background: #fff; padding: 12px 18px; border-radius: 10px; transform: rotate(2deg)">Cookie banners</span>
+      <span style="background: #ff9fc0; padding: 12px 18px; border-radius: 10px; transform: rotate(-1deg)">Video ads</span>
+      <span style="background: #fff; padding: 12px 18px; border-radius: 10px; transform: rotate(3deg)">Newsletter boxes</span>
+      <span style="background: #ffd23f; padding: 12px 18px; border-radius: 10px; transform: rotate(-2deg)">Sponsored emails</span>
+      <span style="background: #ff9fc0; padding: 12px 18px; border-radius: 10px; transform: rotate(2deg)">"You might also like"</span>
+      <span style="background: #ffd23f; padding: 12px 18px; border-radius: 10px; transform: rotate(-2deg)">Empty ad boxes</span>
+    </div>
+  </div>
+  <div style="background: #bfe8d0; color: #0f3d33; padding: clamp(44px, 6vw, 84px) max(5vw, 16px)">
+    <h2 style="margin: 0; font: 800 clamp(34px, 4.4vw, 56px)/1.04 Lexend, sans-serif; letter-spacing: -0.02em">What stays</h2>
+    <div style="margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px 28px; font: 500 clamp(18px, 1.6vw, 21px)/1.35 Lexend, sans-serif">
+      <span>The article you came for</span>
+      <span>Quizzes and labs</span>
+      <span>Lesson videos</span>
+      <span>Diagrams and pictures</span>
+      <span>Your inbox and your docs</span>
+      <span>Sign-in boxes you opened</span>
+    </div>
+    <p style="margin: 28px 0 0; max-width: 460px">If something you need ever goes missing, one click shows the original page, or pauses CalmWeb on that site.</p>
+  </div>
+</section>
+
+<section id="try" style="padding: clamp(56px, 7vw, 104px) max(5vw, 16px)">
+  <div style="max-width: 1240px; margin: 0 auto">
+    <h2 style="margin: 0; max-width: 760px; font: 800 clamp(34px, 4.4vw, 56px)/1.04 Lexend, sans-serif; letter-spacing: -0.02em; text-wrap: balance">Make the page fit your eyes</h2>
+    <p style="margin: 16px 0 0; max-width: 600px; font-size: 19px">Everyone reads differently. These are four of the reading tools in CalmWeb. Try them here.</p>
+    <div style="margin-top: 36px; display: flex; flex-wrap: wrap; border-radius: 22px; overflow: hidden; border: 2px solid #0f3d33">
+      <div style="flex: 1 1 280px; background: #0f3d33; color: #eef7f1; padding: 30px; display: grid; gap: 24px; align-content: start">
+        <div>
+          <div style="font: 700 17px Lexend, sans-serif">Page color</div>
+          <div style="margin-top: 10px; display: flex; gap: 10px">
+            <sc-for list="{{palettes}}" as="c" hint-placeholder-count="4">
+              <button onClick="{{c.pick}}" aria-label="{{c.name}}" aria-pressed="{{c.on}}" style="{{c.style}}"></button>
+            </sc-for>
+          </div>
+        </div>
+        <div>
+          <div style="font: 700 17px Lexend, sans-serif">Text size</div>
+          <div style="margin-top: 10px; display: flex; align-items: center; gap: 12px">
+            <button onClick="{{smaller}}" aria-label="Smaller text" style="width: 52px; height: 48px; border-radius: 12px; border: 0; background: #1f5a4b; color: #eef7f1; font: 700 17px Lexend, sans-serif; cursor: pointer">A</button>
+            <button onClick="{{bigger}}" aria-label="Bigger text" style="width: 52px; height: 48px; border-radius: 12px; border: 0; background: #1f5a4b; color: #eef7f1; font: 700 26px/1 Lexend, sans-serif; cursor: pointer">A</button>
+            <span>{{sizeLabel}}</span>
+          </div>
+        </div>
+        <div>
+          <div style="font: 700 17px Lexend, sans-serif">Line spacing</div>
+          <button onClick="{{toggleSpace}}" aria-pressed="{{spaceOn}}" style="margin-top: 10px; min-height: 48px; border-radius: 12px; border: 0; background: {{spaceBg}}; color: {{spaceFg}}; padding: 0 20px; font: 700 16px Lexend, sans-serif; cursor: pointer">{{spaceLabel}}</button>
+        </div>
+        <div>
+          <div style="font: 700 17px Lexend, sans-serif">Reading mask</div>
+          <button onClick="{{toggleMask}}" aria-pressed="{{maskOn}}" style="margin-top: 10px; min-height: 48px; border-radius: 12px; border: 0; background: {{maskBg}}; color: {{maskFg}}; padding: 0 20px; font: 700 16px Lexend, sans-serif; cursor: pointer">{{maskLabel}}</button>
+        </div>
+      </div>
+      <div onMouseMove="{{moveMask}}" style="flex: 999 1 300px; min-height: 440px; position: relative; overflow: hidden; padding: clamp(26px, 4vw, 56px); transition: background .4s, color .4s; background: {{readBg}}; color: {{readFg}}">
+        <h3 style="margin: 0 0 14px; font: 700 30px/1.15 Lexend, sans-serif">Why the sky looks blue</h3>
+        <p style="margin: 0; max-width: 66ch; transition: font-size .3s, line-height .3s; font-size: {{readSize}}; line-height: {{readLH}}">Sunlight looks white, but it is a mix of every color. When it reaches the air, it bumps into tiny gas molecules. Blue light travels in shorter waves, so it gets scattered in all directions much more than red light does. That scattered blue light reaches your eyes from every part of the sky. At sunset, the light passes through more air, most of the blue is scattered away, and the reds and oranges are left.</p>
+        <sc-if value="{{mask}}" hint-placeholder-val="{{ false }}">
+          <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: {{maskTop}}; background: rgba(16,36,29,.72); pointer-events: none"></div>
+          <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; top: {{maskBottom}}; background: rgba(16,36,29,.72); pointer-events: none"></div>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding: 0 max(5vw, 16px) clamp(56px, 7vw, 104px)">
+  <div class="tools" style="max-width: 1240px; margin: 0 auto">
+    <div style="background: #ffd23f; color: #2a1e00; border-radius: 22px; padding: 30px; display: flex; flex-direction: column; gap: 22px; justify-content: space-between">
+      <div>
+        <h3 style="margin: 0; font: 800 27px/1.12 Lexend, sans-serif">Summarize it</h3>
+        <p style="margin: 10px 0 0">Key points picked from the page itself. Jump from a point to the spot it came from.</p>
+      </div>
+      <svg role="img" aria-label="Three sentences picked out of a long page" viewBox="0 0 300 150" style="width: 100%; height: auto">
+        <rect x="0" y="0" width="300" height="150" rx="12" style="fill: #fff6d6"></rect>
+        <g style="fill: #e6cf86"><rect x="18" y="16" width="240" height="8" rx="4"></rect><rect x="18" y="50" width="250" height="8" rx="4"></rect><rect x="18" y="67" width="190" height="8" rx="4"></rect><rect x="18" y="101" width="230" height="8" rx="4"></rect></g>
+        <g style="fill: #0f3d33"><rect x="18" y="30" width="262" height="13" rx="6"></rect><rect x="18" y="81" width="216" height="13" rx="6"></rect><rect x="18" y="117" width="250" height="13" rx="6"></rect></g>
+      </svg>
+    </div>
+    <div style="background: #cfe2ff; color: #0b2350; border-radius: 22px; padding: 30px; display: flex; flex-direction: column; gap: 22px; justify-content: space-between">
+      <div>
+        <h3 style="margin: 0; font: 800 27px/1.12 Lexend, sans-serif">Simplify it</h3>
+        <p style="margin: 10px 0 0">Select hard text and get plain words, with a built-in school glossary.</p>
+      </div>
+      <div style="background: #fff; border-radius: 12px; padding: 24px; font-size: 18px; line-height: 1.5">
+        <b>chlorophyll</b><br>the green pigment plants use to capture energy from sunlight
+      </div>
+    </div>
+    <div style="background: #ffd0df; color: #3d0017; border-radius: 22px; padding: 30px; display: flex; flex-direction: column; gap: 22px; justify-content: space-between">
+      <div>
+        <h3 style="margin: 0; font: 800 27px/1.12 Lexend, sans-serif">Hear it</h3>
+        <p style="margin: 10px 0 0">Listen to a summary or any text you select, using a voice that lives on your computer.</p>
+      </div>
+      <svg role="img" aria-label="A sound wave" viewBox="0 0 300 130" style="width: 100%; height: auto; fill: none; stroke: #c4004b; stroke-width: 10; stroke-linecap: round"><path d="M18 54v22M42 42v46M66 24v82M90 44v42M114 14v102M138 34v62M162 50v30M186 18v94M210 40v50M234 28v74M258 48v34M282 58v14"></path></svg>
+    </div>
+  </div>
+</section>
+
+<section id="ai" style="background: #0f3d33; color: #eef7f1; padding: clamp(56px, 7vw, 104px) max(5vw, 16px)">
+  <div style="max-width: 1240px; margin: 0 auto">
+    <h2 style="margin: 0; max-width: 820px; font: 800 clamp(34px, 4.4vw, 56px)/1.04 Lexend, sans-serif; letter-spacing: -0.02em; text-wrap: balance">Small AI that lives in your browser</h2>
+    <p style="margin: 16px 0 0; max-width: 660px; font-size: 19px; color: #d5ecdf">We trained a model to tell promotional writing from normal writing. It is small enough to ship inside the extension, so there is no server and nothing to wait for.</p>
+    <div class="steps" style="margin-top: 44px">
+      <div>
+        <div style="font: 800 clamp(34px, 3.6vw, 48px)/1 Lexend, sans-serif; color: #ffd23f">3,000</div>
+        <p style="margin: 10px 0 0; color: #d5ecdf">words and word pairs, each weighted by how much it tells us</p>
+      </div>
+      <div>
+        <div style="font: 800 clamp(34px, 3.6vw, 48px)/1 Lexend, sans-serif; color: #ffd23f">200</div>
+        <p style="margin: 10px 0 0; color: #d5ecdf">patterns left after dimensionality reduction squeezes them down</p>
+      </div>
+      <div>
+        <div style="font: 800 clamp(34px, 3.6vw, 48px)/1 Lexend, sans-serif; color: #ffd23f">1 score</div>
+        <p style="margin: 10px 0 0; color: #d5ecdf">from 0 to 1 for how much a box sounds like a promotion</p>
+      </div>
+      <div>
+        <div style="font: 800 clamp(34px, 3.6vw, 48px)/1 Lexend, sans-serif; color: #ffd23f">82</div>
+        <p style="margin: 10px 0 0; color: #d5ecdf">ad domains blocked, plus layout rules that work with the score</p>
+      </div>
+    </div>
+    <div aria-hidden="true" style="position: relative; height: 16px; margin-top: 32px; border-radius: 999px; background: #1f5a4b; overflow: hidden">
+      <sc-for list="{{dots}}" as="d" hint-placeholder-count="6"><span style="{{d.style}}"></span></sc-for>
+    </div>
+    <div class="two" style="margin-top: 60px; gap: 44px 64px">
+      <div>
+        <h3 style="margin: 0; font: 700 24px/1.2 Lexend, sans-serif">Spotting promotional text</h3>
+        <p style="margin: 8px 0 22px; color: #d5ecdf">Tested on 1,915 text messages and news sentences the model had never seen.</p>
+        <sc-for list="{{meters}}" as="m" hint-placeholder-count="3">
+          <div style="margin-bottom: 18px">
+            <div style="display: flex; justify-content: space-between; gap: 12px"><span>{{m.label}}</span><b>{{m.shown}}</b></div>
+            <div style="height: 14px; margin-top: 6px; border-radius: 999px; background: #1f5a4b"><div style="{{m.bar}}"></div></div>
+          </div>
+        </sc-for>
+      </div>
+      <div>
+        <h3 style="margin: 0; font: 700 24px/1.2 Lexend, sans-serif">Picking the right sentences</h3>
+        <p style="margin: 8px 0 22px; color: #d5ecdf">How many words of a journalist's own summary line three picked sentences recover, on 443 BBC News articles.</p>
+        <sc-for list="{{rouge}}" as="r" hint-placeholder-count="2">
+          <div style="margin-bottom: 18px">
+            <div style="display: flex; justify-content: space-between; gap: 12px"><span>{{r.label}}</span><b>{{r.shown}}</b></div>
+            <div style="height: 14px; margin-top: 6px; border-radius: 999px; background: #1f5a4b"><div style="{{r.bar}}"></div></div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="install" style="background: #bfe8d0; color: #0f3d33; padding: clamp(56px, 7vw, 104px) max(5vw, 16px)">
+  <div style="max-width: 1240px; margin: 0 auto">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
+      <div style="flex: 1 1 480px">
+        <h2 style="margin: 0; font: 800 clamp(34px, 4.4vw, 56px)/1.04 Lexend, sans-serif; letter-spacing: -0.02em">Get it in four steps</h2>
+        <p style="margin: 14px 0 0; font-size: 19px">Free, with no account. You need Google Chrome on a computer.</p>
+      </div>
+      <a class="btn" href="https://github.com/javalkarsreecharan-lgtm/calmweb-ai/raw/main/download/CalmWeb_AI_v3.4.2.zip" style="background: #0f3d33; color: #eef7f1; padding: 18px 32px; border-radius: 999px; text-decoration: none; font: 700 19px Lexend, sans-serif">Download CalmWeb</a>
+    </div>
+    <ol class="steps" style="margin: 44px 0 0; padding: 0; list-style: none">
+      <sc-for list="{{steps}}" as="st" hint-placeholder-count="4">
+        <li style="background: #fff; border-radius: 20px; padding: 26px">
+          <div aria-hidden="true" style="font: 800 46px/1 Lexend, sans-serif; color: #17664a">{{st.n}}</div>
+          <h3 style="margin: 14px 0 6px; font: 700 20px/1.25 Lexend, sans-serif; overflow-wrap: anywhere">{{st.title}}</h3>
+          <p style="margin: 0; font-size: 16px; color: #2c463c">{{st.text}}</p>
+        </li>
+      </sc-for>
+    </ol>
+    <p style="margin: 24px 0 0; max-width: 680px">On a school computer, extensions may be turned off. Ask a teacher or your school's tech team, or use a home computer.</p>
+  </div>
+</section>
+
+<section style="padding: clamp(56px, 7vw, 104px) max(5vw, 16px)">
+  <div class="two" style="max-width: 1240px; margin: 0 auto; gap: 48px 72px">
+    <div>
+      <h2 style="margin: 0; font: 800 clamp(30px, 3.6vw, 44px)/1.08 Lexend, sans-serif; letter-spacing: -0.02em">Your reading stays yours</h2>
+      <p style="margin: 16px 0 0; font-size: 19px">CalmWeb reads the page on your computer and never sends the text anywhere. There are no accounts and no tracking.</p>
+      <p style="margin: 14px 0 0">Your settings, like which sites you paused, are saved by Chrome and can sync to your own Google account.</p>
+    </div>
+    <div>
+      <h2 style="margin: 0; font: 800 clamp(30px, 3.6vw, 44px)/1.08 Lexend, sans-serif; letter-spacing: -0.02em">Built by students</h2>
+      <p style="margin: 16px 0 0; font-size: 19px">CalmWeb started as a team project at the Mark Cuban Foundation AI Bootcamp, in the Computer Science track. Sreecharan Javalkar and Aasrith Jangala are taking it further.</p>
+      <p style="margin: 14px 0 0">The code, the training scripts and the model card are open for anyone to read on GitHub.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background: #fff; padding: clamp(56px, 7vw, 104px) max(5vw, 16px)">
+  <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 28px 72px">
+    <h2 style="flex: 1 1 260px; margin: 0; font: 800 clamp(34px, 4.4vw, 56px)/1.04 Lexend, sans-serif; letter-spacing: -0.02em">Questions</h2>
+    <div style="flex: 999 1 300px">
+      <sc-for list="{{faq}}" as="q" hint-placeholder-count="6">
+        <details style="border-bottom: 2px solid #dbe8e0">
+          <summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font: 700 20px/1.3 Lexend, sans-serif; padding: 18px 0; min-height: 44px">{{q.q}}<span class="chev" aria-hidden="true" style="flex: none; font-size: 30px; line-height: 1; color: #17664a; transition: transform .25s">+</span></summary>
+          <p style="margin: 0 0 20px; max-width: 64ch">{{q.a}}</p>
+        </details>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<footer style="background: #0f3d33; color: #eef7f1; padding: clamp(56px, 7vw, 96px) max(5vw, 16px) 36px">
+  <div style="max-width: 1240px; margin: 0 auto">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px">
+      <h2 style="flex: 1 1 300px; margin: 0; font: 800 clamp(34px, 4.8vw, 64px)/1.03 Lexend, sans-serif; letter-spacing: -0.02em; text-wrap: balance">Turn the noise down</h2>
+      <a class="btn" href="#install" style="background: #7ad6a3; color: #0f3d33; padding: 18px 32px; border-radius: 999px; text-decoration: none; font: 700 19px Lexend, sans-serif">Get CalmWeb</a>
+    </div>
+    <div style="margin-top: 56px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px; font-size: 15px; color: #b9d8c8">
+      <span>CalmWeb AI, version 3.4.2</span>
+      <a href="https://github.com/javalkarsreecharan-lgtm/calmweb-ai" style="color: #b9d8c8">Code on GitHub</a>
+    </div>
+  </div>
+</footer>
+</div>
+</template>
+<script>
+// Small renderer: builds the page from the template once, then only updates what changed.
+class DCLogic {
+  constructor() { this.state = {}; }
+  setState(next) { Object.assign(this.state, next); this.paint(); }
+  paint() { const v = this.renderVals(); this.bindings.forEach((b) => b(v)); }
+}
+const get = (scope, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), scope);
+const fill = (text, scope) => text.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (_, p) => { const x = get(scope, p); return x == null ? '' : x; });
+const pathOf = (el, name) => el.getAttribute(name).replace(/[{}\s]/g, '');
+function build(node, scopeOf, bind) {
+  if (node.nodeType === 3) {
+    const t = document.createTextNode(node.data);
+    if (node.data.includes('{{')) bind((v) => { const x = fill(node.data, scopeOf(v)); if (t.data !== x) t.data = x; });
+    return t;
+  }
+  if (node.nodeType !== 1) return document.createTextNode('');
+  const kids = (parent, scope, add) => node.childNodes.forEach((c) => parent.append(build(c, scope, add)));
+  if (node.localName === 'sc-for') {
+    const list = pathOf(node, 'list'), as = node.getAttribute('as'), box = document.createDocumentFragment();
+    get(first, list).forEach((_, i) => kids(box, (v) => ({ ...scopeOf(v), [as]: get(scopeOf(v), list)[i] }), bind));
+    return box;
+  }
+  if (node.localName === 'sc-if') {
+    const box = document.createElement('div');
+    box.style.display = 'none';
+    kids(box, scopeOf, bind);
+    bind((v) => { box.style.display = get(scopeOf(v), pathOf(node, 'value')) ? 'contents' : 'none'; });
+    return box;
+  }
+  const el = node.cloneNode(false);
+  [...node.attributes].forEach(({ name, value }) => {
+    if (!value.includes('{{')) return;
+    if (name.startsWith('on')) {
+      let latest;
+      el.removeAttribute(name);
+      el.addEventListener(name.slice(2), (e) => latest(e));
+      bind((v) => { latest = get(scopeOf(v), value.replace(/[{}\s]/g, '')); });
+    } else {
+      let old;
+      bind((v) => { const x = fill(value, scopeOf(v)); if (x !== old) el.setAttribute(name, old = x); });
+    }
+  });
+  kids(el, scopeOf, bind);
+  return el;
+}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { calm: false, palette: 0, size: 22, space: true, mask: false, maskY: 190 };
+  }
+  componentDidMount() {
+    // The noise is shown once, then the page calms down and stays calm until someone presses the switch.
+    this.timer = setTimeout(() => this.setState({ calm: true }), 4000);
+  }
+  componentWillUnmount() { clearTimeout(this.timer); }
+  renderVals() {
+    const { calm, palette, size, space, mask, maskY } = this.state;
+    const noise = ['#ff3d7f', '#ffd23f', '#ff7a2f', '#6f9dff'];
+    let seed = 41;
+    const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const bars = Array.from({ length: 64 }, (_, i) => {
+      const loud = 14 + Math.round(rnd() * 86), color = noise[Math.floor(rnd() * 4)], beat = (0.5 + rnd() * 0.7).toFixed(2);
+      const soft = Math.round(13 + 8 * Math.sin(i / 5));
+      return { style: 'flex:1 1 0;min-width:0;border-radius:99px;height:' + (calm ? soft : loud) + '%;background:' + (calm ? '#7ad6a3' : color) +
+        ';transition:height .9s cubic-bezier(.3,.9,.3,1) ' + (i * 9) + 'ms,background .9s ease ' + (i * 9) + 'ms;animation:' + (calm ? 'none' : 'jitter ' + beat + 's ease-in-out infinite') };
+    });
+    const looks = [['Cream', '#fbf6ea', '#2b2a26'], ['Mint', '#eaf5ee', '#1f2d26'], ['Sky', '#eaf2fb', '#1d2a3a'], ['Dusk', '#2b3442', '#e8ecf1']];
+    const bar = (v, c) => 'height:100%;border-radius:999px;background:' + c + ';width:' + v + '%';
+    const chip = (on) => on ? ['#7ad6a3', '#0f3d33'] : ['#1f5a4b', '#eef7f1'];
+    return {
+      bars,
+      calmText: calm ? 'true' : 'false',
+      noisyText: calm ? 'false' : 'true',
+      toggle: () => { clearTimeout(this.timer); this.setState({ calm: !calm }); },
+      toggleLabel: calm ? 'CalmWeb is on' : 'CalmWeb is off',
+      blockedLabel: calm ? '5 things hidden' : '',
+      trackColor: calm ? '#17664a' : '#8a968f',
+      knob: calm ? 'translateX(38px)' : 'translateX(0)',
+      pageBg: calm ? '#fbf6ea' : '#ffffff',
+      articleFont: calm ? "'Atkinson Hyperlegible', sans-serif" : "'Times New Roman', serif",
+      articleSize: calm ? '19px' : '16px',
+      articleLH: calm ? '1.75' : '1.35',
+      noiseOp: calm ? '0' : '1',
+      calmOp: calm ? '1' : '0',
+      sideOut: calm ? 'translateX(40px)' : 'none',
+      popOut1: calm ? 'translateY(40px) scale(.8)' : 'none',
+      popOut2: calm ? 'translateY(-60px) rotate(10deg)' : 'none',
+      popOut3: calm ? 'translateY(100%)' : 'none',
+      summaryIn: calm ? 'none' : 'translateY(24px)',
+      palettes: looks.map((l, i) => ({
+        name: l[0] + ' page', on: i === palette ? 'true' : 'false', pick: () => this.setState({ palette: i }),
+        style: 'width:48px;height:48px;border-radius:50%;cursor:pointer;background:' + l[1] + ';border:' + (i === palette ? '5px solid #7ad6a3' : '2px solid #7f9c90')
+      })),
+      readBg: looks[palette][1],
+      readFg: looks[palette][2],
+      readSize: size + 'px',
+      readLH: space ? '1.9' : '1.4',
+      smaller: () => this.setState({ size: Math.max(16, size - 2) }),
+      bigger: () => this.setState({ size: Math.min(28, size + 2) }),
+      sizeLabel: Math.round(size / 22 * 100) + '%',
+      toggleSpace: () => this.setState({ space: !space }),
+      spaceOn: space ? 'true' : 'false', spaceLabel: space ? 'Roomy' : 'Tight', spaceBg: chip(space)[0], spaceFg: chip(space)[1],
+      toggleMask: () => this.setState({ mask: !mask }),
+      maskOn: mask ? 'true' : 'false', maskLabel: mask ? 'On' : 'Off', maskBg: chip(mask)[0], maskFg: chip(mask)[1],
+      mask,
+      maskTop: Math.max(0, maskY - 48) + 'px',
+      maskBottom: (maskY + 48) + 'px',
+      moveMask: (e) => { if (mask) this.setState({ maskY: e.clientY - e.currentTarget.getBoundingClientRect().top }); },
+      dots: [0, 1, 2, 3, 4, 5].map((i) => ({ style: 'position:absolute;top:2px;width:12px;height:12px;border-radius:50%;background:' + (i % 2 ? '#ffd23f' : '#7ad6a3') + ';animation:flow 6s linear ' + i + 's infinite backwards' })),
+      meters: [
+        { label: 'Sorted correctly overall', shown: '98%', bar: bar(98, '#7ad6a3') },
+        { label: 'Spam texts caught', shown: '94%', bar: bar(94, '#7ad6a3') },
+        { label: 'Flagged texts that really were spam', shown: '83%', bar: bar(83, '#7ad6a3') }
+      ],
+      rouge: [
+        { label: 'CalmWeb', shown: '38.5%', bar: bar(38.5, '#ffd23f') },
+        { label: 'Three random sentences', shown: '34.1%', bar: bar(34.1, '#8fb3a4') }
+      ],
+      steps: [
+        { n: '1', title: 'Download and unzip', text: 'On a Mac, double-click the ZIP. On Windows, right-click it and choose Extract All.' },
+        { n: '2', title: 'Open chrome://extensions', text: 'Type it in the address bar, then turn on Developer mode in the top right.' },
+        { n: '3', title: 'Load unpacked', text: 'Click that button and pick the CalmWeb folder, the one with manifest.json inside.' },
+        { n: '4', title: 'Pin it', text: 'Pin CalmWeb from the puzzle-piece menu. A welcome page shows you around.' }
+      ],
+      faq: [
+        { q: 'Will it hide my quiz or class tools?', a: 'It is built not to. CalmWeb looks for quizzes, lesson videos, labs, diagrams and the main article and leaves them alone. If it ever gets one wrong, press View original page.' },
+        { q: 'Does it work in Gmail and Google Docs?', a: 'Yes. In web apps like these it only removes clearly marked ads, such as a sponsored email. It leaves your messages, your documents and your typing alone.' },
+        { q: 'What about ads on YouTube?', a: 'Ads around the video are hidden. Ads inside the video are muted, and skipped as soon as YouTube shows its Skip button. The video you picked stays.' },
+        { q: 'Are there keyboard shortcuts?', a: 'Alt+Shift+C calms a page, Alt+Shift+R reads selected text aloud, and Alt+Shift+W opens CalmWeb. On a Mac, Alt is the Option key.' },
+        { q: 'Does it use ChatGPT or another online AI?', a: 'No. The pop-up model and the summarizer both run inside the extension, so they also work offline.' },
+        { q: 'Which browsers does it work in?', a: 'Google Chrome on a computer. Other browsers have not been tested yet.' }
+      ]
+    };
+  }
+}
+
+const app = new Component({});
+app.bindings = [];
+const first = app.renderVals();
+document.getElementById('app').replaceChildren(...[...document.getElementById('page').content.childNodes].map((n) => build(n, (v) => v, (b) => app.bindings.push(b))));
+app.paint();
+app.componentDidMount();
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+</script>
+</body>
+</html>

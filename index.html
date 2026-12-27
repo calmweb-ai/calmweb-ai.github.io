@@ -65,15 +65,15 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
   </div>
 
   <div style="max-width: 1240px; margin: 28px auto 0; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px">
-    <button onClick="{{toggle}}" aria-pressed="{{calmText}}" style="flex: none; display: flex; align-items: center; gap: 16px; background: #eef7f1; border: 0; color: #0f3d33; border-radius: 999px; padding: 9px 26px 9px 10px; cursor: pointer; font: 700 19px Lexend, sans-serif; min-height: 62px">
-      <span aria-hidden="true" style="width: 82px; height: 44px; border-radius: 999px; position: relative; transition: background .4s; background: {{trackColor}}">
-        <span style="position: absolute; top: 5px; left: 5px; width: 34px; height: 34px; border-radius: 50%; background: #fff; transition: transform .4s cubic-bezier(.5,1.5,.4,1); transform: {{knob}}"></span>
+    <button data-on-click="{{toggle}}" aria-pressed="{{calmText}}" style="flex: none; display: flex; align-items: center; gap: 16px; background: #eef7f1; border: 0; color: #0f3d33; border-radius: 999px; padding: 9px 26px 9px 10px; cursor: pointer; font: 700 19px Lexend, sans-serif; min-height: 62px">
+      <span aria-hidden="true" data-style="width: 82px; height: 44px; border-radius: 999px; position: relative; transition: background .4s; background: {{trackColor}}">
+        <span data-style="position: absolute; top: 5px; left: 5px; width: 34px; height: 34px; border-radius: 50%; background: #fff; transition: transform .4s cubic-bezier(.5,1.5,.4,1); transform: {{knob}}"></span>
       </span>
       <span style="min-width: 158px; text-align: left">{{toggleLabel}}</span>
     </button>
     <div aria-hidden="true" style="flex: 1 1 300px; height: 132px; display: flex; align-items: center; gap: clamp(1px, .35vw, 5px)">
       <sc-for list="{{bars}}" as="b" hint-placeholder-count="64">
-        <span style="{{b.style}}"></span>
+        <span data-style="{{b.style}}"></span>
       </sc-for>
     </div>
   </div>
@@ -84,22 +84,22 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
       <span style="flex: 1; background: #fff; border-radius: 9px; padding: 6px 14px; font-size: 14px; color: #46564e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">biology-hub.example/photosynthesis</span>
       <span style="font: 700 14px Lexend, sans-serif; color: #0f3d33; white-space: nowrap">{{blockedLabel}}</span>
     </div>
-    <div class="demo" style="position: relative; overflow: hidden; transition: background .6s; background: {{pageBg}}">
-      <article style="padding: clamp(24px, 3.4vw, 48px); transition: font-size .5s ease; font-family: {{articleFont}}; font-size: {{articleSize}}; line-height: {{articleLH}}">
+    <div class="demo" data-style="position: relative; overflow: hidden; transition: background .6s; background: {{pageBg}}">
+      <article data-style="padding: clamp(24px, 3.4vw, 48px); transition: font-size .5s ease; font-family: {{articleFont}}; font-size: {{articleSize}}; line-height: {{articleLH}}">
         <h2 style="margin: 0 0 14px; font: 700 clamp(25px, 2.6vw, 34px)/1.15 Lexend, sans-serif">How plants make food</h2>
         <p style="margin: 0 0 1em">Plants capture energy from sunlight using chlorophyll, the green pigment inside their chloroplasts. They take in carbon dioxide through tiny pores in their leaves and draw water up through their roots.</p>
         <p style="margin: 0 0 1em">With that energy, the plant turns carbon dioxide and water into glucose, a sugar it uses to grow. Oxygen is released along the way.</p>
         <p style="margin: 0">Photosynthesis happens in two stages: the light-dependent reactions, then the Calvin cycle, where carbon is fixed into sugar.</p>
       </article>
       <div style="position: relative; padding: 24px">
-        <div aria-hidden="{{calmText}}" style="display: flex; flex-direction: column; gap: 16px; transition: opacity .5s ease, transform .5s ease; opacity: {{noiseOp}}; transform: {{sideOut}}">
+        <div aria-hidden="{{calmText}}" data-style="display: flex; flex-direction: column; gap: 16px; transition: opacity .5s ease, transform .5s ease; opacity: {{noiseOp}}; transform: {{sideOut}}">
           <div style="background: #ff3d7f; color: #2b0011; padding: 30px 16px; border-radius: 8px; text-align: center; font: 800 28px/1.15 Lexend, sans-serif">SALE<br>70% OFF<br><span style="font-size: 15px; font-weight: 500">Sponsored</span></div>
           <div style="background: #14181b; color: #fff; border-radius: 8px; height: 150px; display: grid; place-items: center; align-content: center; font-size: 14px">
             <svg aria-hidden="true" viewBox="0 0 24 24" style="width: 46px; height: 46px; fill: #fff"><path d="M8 5l11 7-11 7z"></path></svg>
             <span>Video ad playing</span>
           </div>
         </div>
-        <div aria-hidden="{{noisyText}}" style="position: absolute; left: 24px; right: 24px; top: 24px; background: #0f3d33; color: #eef7f1; border-radius: 16px; padding: 22px; transition: opacity .6s .3s ease, transform .6s .3s ease; opacity: {{calmOp}}; transform: {{summaryIn}}">
+        <div aria-hidden="{{noisyText}}" data-style="position: absolute; left: 24px; right: 24px; top: 24px; background: #0f3d33; color: #eef7f1; border-radius: 16px; padding: 22px; transition: opacity .6s .3s ease, transform .6s .3s ease; opacity: {{calmOp}}; transform: {{summaryIn}}">
           <h3 style="margin: 0; font: 700 18px Lexend, sans-serif; color: #7ad6a3">Summary</h3>
           <ul style="margin: 12px 0 0; padding-left: 18px; font-size: 16px; line-height: 1.5; display: grid; gap: 8px">
             <li>Plants capture energy from sunlight using chlorophyll.</li>
@@ -110,17 +110,17 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
       </div>
 
       <div aria-hidden="{{calmText}}" style="position: absolute; inset: 0; pointer-events: none">
-        <div style="position: absolute; left: 6%; bottom: 96px; width: min(390px, 80%); transition: opacity .45s ease, transform .5s ease; opacity: {{noiseOp}}; transform: {{popOut1}}">
+        <div data-style="position: absolute; left: 6%; bottom: 96px; width: min(390px, 80%); transition: opacity .45s ease, transform .5s ease; opacity: {{noiseOp}}; transform: {{popOut1}}">
           <div style="background: #fff; color: #2b0011; border: 4px solid #ff3d7f; border-radius: 16px; padding: 20px 22px; box-shadow: 0 24px 50px -10px rgba(0,0,0,.45); animation: shake 1.6s ease-in-out infinite">
             <div style="font: 800 27px/1.1 Lexend, sans-serif; color: #c4004b">WAIT! Don't go!</div>
             <p style="margin: 8px 0 14px; font-size: 16px">Join our newsletter for 50% off a premium study pack.</p>
             <div style="background: #c4004b; color: #fff; border-radius: 9px; padding: 11px; text-align: center; font-weight: 700">YES, SIGN ME UP</div>
           </div>
         </div>
-        <div style="position: absolute; right: 27%; top: 26px; transition: opacity .45s .08s ease, transform .5s .08s ease; opacity: {{noiseOp}}; transform: {{popOut2}}">
+        <div data-style="position: absolute; right: 27%; top: 26px; transition: opacity .45s .08s ease, transform .5s .08s ease; opacity: {{noiseOp}}; transform: {{popOut2}}">
           <div style="background: #ffd23f; color: #2a1e00; border-radius: 12px; padding: 14px 18px; font: 800 18px/1.25 Lexend, sans-serif; max-width: 210px; animation: shake 1.1s ease-in-out infinite">You WON a free tablet! Claim in 0:59</div>
         </div>
-        <div style="position: absolute; left: 0; right: 0; bottom: 0; background: #20262b; color: #eef1f2; padding: 15px 22px; display: flex; gap: 12px; align-items: center; justify-content: space-between; font-size: 15px; transition: opacity .45s .16s ease, transform .5s .16s ease; opacity: {{noiseOp}}; transform: {{popOut3}}">
+        <div data-style="position: absolute; left: 0; right: 0; bottom: 0; background: #20262b; color: #eef1f2; padding: 15px 22px; display: flex; gap: 12px; align-items: center; justify-content: space-between; font-size: 15px; transition: opacity .45s .16s ease, transform .5s .16s ease; opacity: {{noiseOp}}; transform: {{popOut3}}">
           <span>We and our 842 partners use cookies.</span>
           <span style="background: #2f62d9; color: #fff; border-radius: 7px; padding: 8px 16px; font-weight: 700; white-space: nowrap">Accept all</span>
         </div>
@@ -167,33 +167,33 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
           <div style="font: 700 17px Lexend, sans-serif">Page color</div>
           <div style="margin-top: 10px; display: flex; gap: 10px">
             <sc-for list="{{palettes}}" as="c" hint-placeholder-count="4">
-              <button onClick="{{c.pick}}" aria-label="{{c.name}}" aria-pressed="{{c.on}}" style="{{c.style}}"></button>
+              <button data-on-click="{{c.pick}}" aria-label="{{c.name}}" aria-pressed="{{c.on}}" data-style="{{c.style}}"></button>
             </sc-for>
           </div>
         </div>
         <div>
           <div style="font: 700 17px Lexend, sans-serif">Text size</div>
           <div style="margin-top: 10px; display: flex; align-items: center; gap: 12px">
-            <button onClick="{{smaller}}" aria-label="Smaller text" style="width: 52px; height: 48px; border-radius: 12px; border: 0; background: #1f5a4b; color: #eef7f1; font: 700 17px Lexend, sans-serif; cursor: pointer">A</button>
-            <button onClick="{{bigger}}" aria-label="Bigger text" style="width: 52px; height: 48px; border-radius: 12px; border: 0; background: #1f5a4b; color: #eef7f1; font: 700 26px/1 Lexend, sans-serif; cursor: pointer">A</button>
+            <button data-on-click="{{smaller}}" aria-label="Smaller text" style="width: 52px; height: 48px; border-radius: 12px; border: 0; background: #1f5a4b; color: #eef7f1; font: 700 17px Lexend, sans-serif; cursor: pointer">A</button>
+            <button data-on-click="{{bigger}}" aria-label="Bigger text" style="width: 52px; height: 48px; border-radius: 12px; border: 0; background: #1f5a4b; color: #eef7f1; font: 700 26px/1 Lexend, sans-serif; cursor: pointer">A</button>
             <span>{{sizeLabel}}</span>
           </div>
         </div>
         <div>
           <div style="font: 700 17px Lexend, sans-serif">Line spacing</div>
-          <button onClick="{{toggleSpace}}" aria-pressed="{{spaceOn}}" style="margin-top: 10px; min-height: 48px; border-radius: 12px; border: 0; background: {{spaceBg}}; color: {{spaceFg}}; padding: 0 20px; font: 700 16px Lexend, sans-serif; cursor: pointer">{{spaceLabel}}</button>
+          <button data-on-click="{{toggleSpace}}" aria-pressed="{{spaceOn}}" data-style="margin-top: 10px; min-height: 48px; border-radius: 12px; border: 0; background: {{spaceBg}}; color: {{spaceFg}}; padding: 0 20px; font: 700 16px Lexend, sans-serif; cursor: pointer">{{spaceLabel}}</button>
         </div>
         <div>
           <div style="font: 700 17px Lexend, sans-serif">Reading mask</div>
-          <button onClick="{{toggleMask}}" aria-pressed="{{maskOn}}" style="margin-top: 10px; min-height: 48px; border-radius: 12px; border: 0; background: {{maskBg}}; color: {{maskFg}}; padding: 0 20px; font: 700 16px Lexend, sans-serif; cursor: pointer">{{maskLabel}}</button>
+          <button data-on-click="{{toggleMask}}" aria-pressed="{{maskOn}}" data-style="margin-top: 10px; min-height: 48px; border-radius: 12px; border: 0; background: {{maskBg}}; color: {{maskFg}}; padding: 0 20px; font: 700 16px Lexend, sans-serif; cursor: pointer">{{maskLabel}}</button>
         </div>
       </div>
-      <div onMouseMove="{{moveMask}}" style="flex: 999 1 300px; min-height: 440px; position: relative; overflow: hidden; padding: clamp(26px, 4vw, 56px); transition: background .4s, color .4s; background: {{readBg}}; color: {{readFg}}">
+      <div data-on-mousemove="{{moveMask}}" data-style="flex: 999 1 300px; min-height: 440px; position: relative; overflow: hidden; padding: clamp(26px, 4vw, 56px); transition: background .4s, color .4s; background: {{readBg}}; color: {{readFg}}">
         <h3 style="margin: 0 0 14px; font: 700 30px/1.15 Lexend, sans-serif">Why the sky looks blue</h3>
-        <p style="margin: 0; max-width: 66ch; transition: font-size .3s, line-height .3s; font-size: {{readSize}}; line-height: {{readLH}}">Sunlight looks white, but it is a mix of every color. When it reaches the air, it bumps into tiny gas molecules. Blue light travels in shorter waves, so it gets scattered in all directions much more than red light does. That scattered blue light reaches your eyes from every part of the sky. At sunset, the light passes through more air, most of the blue is scattered away, and the reds and oranges are left.</p>
+        <p data-style="margin: 0; max-width: 66ch; transition: font-size .3s, line-height .3s; font-size: {{readSize}}; line-height: {{readLH}}">Sunlight looks white, but it is a mix of every color. When it reaches the air, it bumps into tiny gas molecules. Blue light travels in shorter waves, so it gets scattered in all directions much more than red light does. That scattered blue light reaches your eyes from every part of the sky. At sunset, the light passes through more air, most of the blue is scattered away, and the reds and oranges are left.</p>
         <sc-if value="{{mask}}" hint-placeholder-val="{{ false }}">
-          <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: {{maskTop}}; background: rgba(16,36,29,.72); pointer-events: none"></div>
-          <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; top: {{maskBottom}}; background: rgba(16,36,29,.72); pointer-events: none"></div>
+          <div aria-hidden="true" data-style="position: absolute; left: 0; right: 0; top: 0; height: {{maskTop}}; background: rgba(16,36,29,.72); pointer-events: none"></div>
+          <div aria-hidden="true" data-style="position: absolute; left: 0; right: 0; bottom: 0; top: {{maskBottom}}; background: rgba(16,36,29,.72); pointer-events: none"></div>
         </sc-if>
       </div>
     </div>
@@ -255,7 +255,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
       </div>
     </div>
     <div aria-hidden="true" style="position: relative; height: 16px; margin-top: 32px; border-radius: 999px; background: #1f5a4b; overflow: hidden">
-      <sc-for list="{{dots}}" as="d" hint-placeholder-count="6"><span style="{{d.style}}"></span></sc-for>
+      <sc-for list="{{dots}}" as="d" hint-placeholder-count="6"><span data-style="{{d.style}}"></span></sc-for>
     </div>
     <div class="two" style="margin-top: 60px; gap: 44px 64px">
       <div>
@@ -264,7 +264,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
         <sc-for list="{{meters}}" as="m" hint-placeholder-count="3">
           <div style="margin-bottom: 18px">
             <div style="display: flex; justify-content: space-between; gap: 12px"><span>{{m.label}}</span><b>{{m.shown}}</b></div>
-            <div style="height: 14px; margin-top: 6px; border-radius: 999px; background: #1f5a4b"><div style="{{m.bar}}"></div></div>
+            <div style="height: 14px; margin-top: 6px; border-radius: 999px; background: #1f5a4b"><div data-style="{{m.bar}}"></div></div>
           </div>
         </sc-for>
       </div>
@@ -274,7 +274,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
         <sc-for list="{{rouge}}" as="r" hint-placeholder-count="2">
           <div style="margin-bottom: 18px">
             <div style="display: flex; justify-content: space-between; gap: 12px"><span>{{r.label}}</span><b>{{r.shown}}</b></div>
-            <div style="height: 14px; margin-top: 6px; border-radius: 999px; background: #1f5a4b"><div style="{{r.bar}}"></div></div>
+            <div style="height: 14px; margin-top: 6px; border-radius: 999px; background: #1f5a4b"><div data-style="{{r.bar}}"></div></div>
           </div>
         </sc-for>
       </div>
@@ -380,14 +380,16 @@ function build(node, scopeOf, bind) {
   const el = node.cloneNode(false);
   [...node.attributes].forEach(({ name, value }) => {
     if (!value.includes('{{')) return;
-    if (name.startsWith('on')) {
+    if (name.startsWith('data-on-')) {
       let latest;
       el.removeAttribute(name);
-      el.addEventListener(name.slice(2), (e) => latest(e));
+      el.addEventListener(name.slice(8), (e) => latest(e));
       bind((v) => { latest = get(scopeOf(v), value.replace(/[{}\s]/g, '')); });
     } else {
+      const real = name.replace('data-', '');
       let old;
-      bind((v) => { const x = fill(value, scopeOf(v)); if (x !== old) el.setAttribute(name, old = x); });
+      if (real !== name) el.removeAttribute(name);
+      bind((v) => { const x = fill(value, scopeOf(v)); if (x !== old) el.setAttribute(real, old = x); });
     }
   });
   kids(el, scopeOf, bind);

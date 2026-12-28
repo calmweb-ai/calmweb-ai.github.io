@@ -38,7 +38,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 </head>
 <body>
 <div id="app"></div>
-<noscript><p style="padding:40px;font:18px system-ui">CalmWeb AI is a free Chrome extension that hides pop-ups and ads and makes pages easier to read. <a href="https://github.com/calmweb-ai/calmweb-ai/raw/main/download/CalmWeb_AI_v3.4.3.zip">Download CalmWeb</a></p></noscript>
+<noscript><p style="padding:40px;font:18px system-ui">CalmWeb AI is a free Chrome extension that hides pop-ups and ads and makes pages easier to read. <a href="https://github.com/calmweb-ai/calmweb-ai/raw/main/download/CalmWeb_AI_v3.5.0.zip">Download CalmWeb</a></p></noscript>
 <template id="page">
 <div id="top" style="font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; color: #10241d; background: #fbf6ea; font-size: 17px; line-height: 1.6; overflow-x: hidden">
 
@@ -61,7 +61,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 
   <div style="max-width: 1240px; margin: 0 auto; padding: clamp(24px, 4vw, 52px) 0 0; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 56px">
     <h1 style="flex: 1 1 560px; margin: 0; font: 800 clamp(38px, 6vw, 78px)/1.02 Lexend, sans-serif; letter-spacing: -0.03em; text-wrap: balance">Noise-canceling headphones for the web</h1>
-    <p style="flex: 1 1 300px; max-width: 460px; margin: 0; font-size: 19px; color: #d5ecdf">A free Chrome extension for students with ADHD, autism, dyslexia, or anyone who finds the web too loud. It clears away pop-ups and ads, then makes the page easier to read.</p>
+    <p style="flex: 1 1 300px; max-width: 460px; margin: 0; font-size: 19px; color: #d5ecdf">A free Chrome extension made for neurodivergent people: ADHD, autism, dyslexia, or anyone who finds the web too loud. It clears away pop-ups and ads, then makes the page easier to read.<span style="display: block; margin-top: 14px; font: 700 19px Lexend, sans-serif; color: #7ad6a3">by Sreecharan and Aasrith</span></p>
   </div>
 
   <div style="max-width: 1240px; margin: 28px auto 0; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px">
@@ -165,8 +165,8 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
       <div style="flex: 1 1 280px; background: #0f3d33; color: #eef7f1; padding: 30px; display: grid; gap: 24px; align-content: start">
         <div>
           <div style="font: 700 17px Lexend, sans-serif">Page color</div>
-          <div style="margin-top: 10px; display: flex; gap: 10px">
-            <sc-for list="{{palettes}}" as="c" hint-placeholder-count="4">
+          <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 10px">
+            <sc-for list="{{palettes}}" as="c" hint-placeholder-count="11">
               <button data-on-click="{{c.pick}}" aria-label="{{c.name}}" aria-pressed="{{c.on}}" data-style="{{c.style}}"></button>
             </sc-for>
           </div>
@@ -289,7 +289,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
         <h2 style="margin: 0; font: 800 clamp(34px, 4.4vw, 56px)/1.04 Lexend, sans-serif; letter-spacing: -0.02em">Get it in four steps</h2>
         <p style="margin: 14px 0 0; font-size: 19px">Free, with no account. You need Google Chrome on a computer.</p>
       </div>
-      <a class="btn" href="https://github.com/calmweb-ai/calmweb-ai/raw/main/download/CalmWeb_AI_v3.4.3.zip" style="background: #0f3d33; color: #eef7f1; padding: 18px 32px; border-radius: 999px; text-decoration: none; font: 700 19px Lexend, sans-serif">Download CalmWeb</a>
+      <a class="btn" href="https://github.com/calmweb-ai/calmweb-ai/raw/main/download/CalmWeb_AI_v3.5.0.zip" style="background: #0f3d33; color: #eef7f1; padding: 18px 32px; border-radius: 999px; text-decoration: none; font: 700 19px Lexend, sans-serif">Download CalmWeb</a>
     </div>
     <ol class="steps" style="margin: 44px 0 0; padding: 0; list-style: none">
       <sc-for list="{{steps}}" as="st" hint-placeholder-count="4">
@@ -301,6 +301,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
       </sc-for>
     </ol>
     <p style="margin: 24px 0 0; max-width: 680px">On a school computer, extensions may be turned off. Ask a teacher or your school's tech team, or use a home computer.</p>
+    <p style="margin: 12px 0 0; max-width: 680px"><strong>CalmWeb does not work in LockDown Browser.</strong> LockDown Browser blocks extra tools during a test. If you need reading help on a test, ask your teacher about accommodations.</p>
   </div>
 </section>
 
@@ -340,7 +341,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
       <a class="btn" href="#install" style="background: #7ad6a3; color: #0f3d33; padding: 18px 32px; border-radius: 999px; text-decoration: none; font: 700 19px Lexend, sans-serif">Get CalmWeb</a>
     </div>
     <div style="margin-top: 56px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px; font-size: 15px; color: #b9d8c8">
-      <span>CalmWeb AI, version 3.4.3</span>
+      <span>CalmWeb AI by Sreecharan and Aasrith, version 3.5.0</span>
       <span style="display: flex; flex-wrap: wrap; gap: 6px 24px"><a href="https://calmweb-ai.github.io/privacy.html" style="color: #b9d8c8">Privacy policy</a><a href="https://github.com/calmweb-ai/calmweb-ai" style="color: #b9d8c8">Code on GitHub</a></span>
     </div>
   </div>
@@ -417,7 +418,7 @@ class Component extends DCLogic {
       return { style: 'flex:1 1 0;min-width:0;border-radius:99px;height:' + (calm ? soft : loud) + '%;background:' + (calm ? '#7ad6a3' : color) +
         ';transition:height .9s cubic-bezier(.3,.9,.3,1) ' + (i * 9) + 'ms,background .9s ease ' + (i * 9) + 'ms;animation:' + (calm ? 'none' : 'jitter ' + beat + 's ease-in-out infinite') };
     });
-    const looks = [['Cream', '#fbf6ea', '#2b2a26'], ['Mint', '#eaf5ee', '#1f2d26'], ['Sky', '#eaf2fb', '#1d2a3a'], ['Dusk', '#2b3442', '#e8ecf1']];
+    const looks = [['Cream', '#fbf6ea', '#2b2a26'], ['Lemon', '#fdf8d8', '#2b2a20'], ['Peach', '#fdeee1', '#30271f'], ['Rose', '#fbebef', '#32242a'], ['Lavender', '#f1edfb', '#29253a'], ['Sky', '#eaf2fb', '#1d2a3a'], ['Mint', '#eaf5ee', '#1f2d26'], ['Gray', '#ededeb', '#262726'], ['Dusk', '#2b3442', '#e8ecf1'], ['Forest', '#18332c', '#e6f0ea'], ['Night', '#1b1c1f', '#e6e6e3']];
     const bar = (v, c) => 'height:100%;border-radius:999px;background:' + c + ';width:' + v + '%';
     const chip = (on) => on ? ['#7ad6a3', '#0f3d33'] : ['#1f5a4b', '#eef7f1'];
     return {
